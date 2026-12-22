@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14245a">
+<meta name="description" content="ಕನ್ನಡದಲ್ಲಿ ಜ್ಞಾನವನ್ನು ಪರೀಕ್ಷಿಸುವ ಆಫ್‌ಲೈನ್ ಕ್ವಿಜ್ ಗೇಮ್">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<h1>ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್</h1>
+<p>ಆಡಿ • ಕಲಿಯಿರಿ • ಸಾಧನೆ ಮಾಡಿ</p>
+</header>
+<main>
+<nav aria-label="ಮುಖ್ಯ ವಿಭಾಗಗಳು">
+<button class="tab" data-view="student-login">ವಿದ್ಯಾರ್ಥಿ ಲಾಗಿನ್</button>
+<button class="tab" data-view="home">ಮುಖ್ಯ ಪುಟ</button>
+<button class="tab" data-view="levels">ಲೆವೆಲ್‌ಗಳು</button>
+<button class="tab" data-view="admin">ಪ್ರಶ್ನೆ ಸೇರಿಸಿ</button>
+</nav>
+
+<section id="student-login" class="panel" aria-labelledby="studentLoginTitle">
+<h2 id="studentLoginTitle" tabindex="-1">ವಿದ್ಯಾರ್ಥಿ ಲಾಗಿನ್</h2>
+<p class="muted">ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. OTP ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</p>
+<form id="studentLoginForm">
+<label for="studentName">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</label>
+<input id="studentName" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+<label for="studentPhone">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+<input id="studentPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}" aria-describedby="studentLoginHelp" required>
+<p id="studentLoginHelp" class="muted">6, 7, 8 ಅಥವಾ 9ರಿಂದ ಪ್ರಾರಂಭವಾಗುವ 10 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ.</p>
+<button class="primary" id="studentLoginBtn" type="submit">ಲಾಗಿನ್ ಮಾಡಿ</button>
+</form>
+<p id="studentStatus" class="status info" role="status" aria-live="polite">ಲಾಗಿನ್ ಮಾಡಲು ಹೆಸರು ಮತ್ತು ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.</p>
+<button class="secondary" id="studentLogoutBtn" type="button">ವಿದ್ಯಾರ್ಥಿ ಲಾಗ್‌ಔಟ್</button>
+</section>
+
+<section id="home" class="panel" aria-labelledby="homeTitle">
+<h2 id="homeTitle">ಸ್ವಾಗತ!</h2>
+<p>ಕನ್ನಡದಲ್ಲಿ ಜ್ಞಾನ ಪರೀಕ್ಷಿಸಿ, ಅಂಕ ಗಳಿಸಿ, ಹೊಸ ಹಂತಗಳನ್ನು ತೆರೆಯಿರಿ.</p>
+<div class="statgrid" aria-label="ನಿಮ್ಮ ಸಾಧನೆ">
+<div class="stat"><strong id="statPoints">0</strong><small>ಒಟ್ಟು ಅಂಕಗಳು</small></div>
+<div class="stat"><strong id="statPlayed">0</strong><small>ಆಟಗಳು</small></div>
+<div class="stat"><strong id="statBest">0%</strong><small>ಅತ್ಯುತ್ತಮ ಫಲಿತಾಂಶ</small></div>
+</div>
+<h3>ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ</h3>
+<div id="categoryGrid" class="grid"></div>
+<hr>
+<div class="row"><strong>ದೈನಂದಿನ ಸವಾಲು</strong><span class="badge">5 ಪ್ರಶ್ನೆಗಳು</span></div>
+<p class="muted">ಪ್ರತಿದಿನ ಹೊಸ ಅಭ್ಯಾಸ. ದಿನದ ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ಸಂಗ್ರಹದಿಂದ ಆಯ್ಕೆಯಾಗುತ್ತವೆ.</p>
+<button class="primary" id="dailyBtn">ದೈನಂದಿನ ಸವಾಲು ಪ್ರಾರಂಭಿಸಿ</button>
+</section>
+
+<section id="levels" class="panel hidden" aria-labelledby="levelsTitle">
+<h2 id="levelsTitle">ಲೆವೆಲ್ ಚಾಲೆಂಜ್</h2>
+<p class="muted">ಪ್ರತಿ ಹಂತದಲ್ಲಿ 5 ಪ್ರಶ್ನೆಗಳು. ಕನಿಷ್ಠ 60% ಅಂಕ ಗಳಿಸಿದರೆ ಮುಂದಿನ ಹಂತ ತೆರೆಯುತ್ತದೆ.</p>
+<div id="levelGrid" class="grid"></div>
+</section>
+
+<section id="quiz" class="panel hidden" aria-labelledby="questionTitle">
+<div class="row"><strong id="quizMode">ಸಾಮಾನ್ಯ ಕ್ವಿಜ್</strong><span class="timer" id="timerText">ಸಮಯ: 20 ಸೆಕೆಂಡು</span></div>
+<div class="row"><span id="questionCount">ಪ್ರಶ್ನೆ 1</span><strong id="liveScore">ಅಂಕಗಳು: 0</strong></div>
+<div class="progress" id="progressBar" role="progressbar" aria-label="ಪ್ರಶ್ನೆಗಳ ಪ್ರಗತಿ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+<h2 id="questionTitle" tabindex="-1"></h2>
+<div id="answerList" aria-label="ಉತ್ತರ ಆಯ್ಕೆಗಳು"></div>
+<div id="feedback" class="status info hidden" role="status" aria-live="polite"></div>
+<div class="tools">
+<button class="tool" id="fiftyBtn">50:50 ಸಹಾಯ</button>
+<button class="tool" id="skipBtn">ಪ್ರಶ್ನೆ ಬಿಟ್ಟುಬಿಡಿ</button>
+</div>
+<button class="primary hidden" id="nextBtn">ಮುಂದಿನ ಪ್ರಶ್ನೆ</button>
+</section>
+
+<section id="result" class="panel hidden" aria-labelledby="resultTitle">
+<h2 id="resultTitle" tabindex="-1">ನಿಮ್ಮ ಫಲಿತಾಂಶ</h2>
+<div class="statgrid">
+<div class="stat"><strong id="resultScore">0</strong><small>ಅಂಕಗಳು</small></div>
+<div class="stat"><strong id="resultCorrect">0</strong><small>ಸರಿಯಾದ ಉತ್ತರ</small></div>
+<div class="stat"><strong id="resultPercent">0%</strong><small>ಫಲಿತಾಂಶ</small></div>
+</div>
+<p id="resultMessage" role="status" aria-live="polite"></p>
+<p id="earnedMessage" class="badge"></p>
+<div id="resultReview" aria-label="ಪ್ರಶ್ನೆಗಳ ವಿವರವಾದ ಫಲಿತಾಂಶ"></div>
+<button class="primary" id="againBtn">ಮತ್ತೆ ಆಟವಾಡಿ</button>
+<button class="secondary" id="resultHomeBtn" style="margin-top:9px">ಮುಖ್ಯ ಪುಟಕ್ಕೆ</button>
+</section>
+
+<section id="admin" class="panel hidden" aria-labelledby="adminTitle">
+<h2 id="adminTitle">ಪ್ರಶ್ನೆ ನಿರ್ವಹಣೆ</h2>
+<p class="muted">ಆನ್‌ಲೈನ್ ನಿರ್ವಹಣೆಗೆ ನಿರ್ವಾಹಕ ಲಾಗಿನ್ ಮಾಡಿ. ಕಾನ್ಫಿಗರೇಶನ್ ಇಲ್ಲದಿದ್ದರೆ ಸ್ಥಳೀಯವಾಗಿ ಪ್ರಶ್ನೆಗಳನ್ನು ನಿರ್ವಹಿಸಬಹುದು.</p>
+<section class="panel" aria-labelledby="cloudTitle">
+<h3 id="cloudTitle">ಆನ್‌ಲೈನ್ ನಿರ್ವಾಹಕ ಲಾಗಿನ್</h3>
+<label for="adminEmail">ನಿರ್ವಾಹಕ ಇಮೇಲ್</label><input id="adminEmail" type="email" autocomplete="username" inputmode="email">
+<label for="adminPassword">ಪಾಸ್‌ವರ್ಡ್</label><input id="adminPassword" type="password" autocomplete="current-password">
+<div class="row"><button class="secondary" id="loginBtn" type="button">ಲಾಗಿನ್</button><button class="secondary" id="logoutBtn" type="button">ಲಾಗ್‌ಔಟ್</button></div>
+<p id="cloudStatus" class="status info" role="status" aria-live="polite">ಕ್ಲೌಡ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.</p>
+<button class="primary" id="syncBtn" type="button">ಪ್ರಶ್ನೆಗಳನ್ನು ಕ್ಲೌಡ್‌ನೊಂದಿಗೆ ಸಿಂಕ್ ಮಾಡಿ</button>
+</section>
+<p class="muted">ಹೊಸ ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಿ. ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಯುತ್ತವೆ; ಕ್ಲೌಡ್‌ಗೆ ಕಳುಹಿಸಲು ಸಿಂಕ್ ಬಳಸಿ.</p>
+<form id="questionForm">
+<label for="categoryInput">ವಿಭಾಗ</label>
+<select id="categoryInput">
+<option>ಸಾಮಾನ್ಯ ಜ್ಞಾನ</option><option>ಕರ್ನಾಟಕದ ಇತಿಹಾಸ</option><option>ಭಾರತದ ಇತಿಹಾಸ</option><option>ವಿಜ್ಞಾನ</option><option>ಗಣಿತ</option><option>ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ</option><option>ಕ್ರೀಡೆ</option><option>ಕನ್ನಡ ಸಾಹಿತ್ಯ</option>
+</select>
+<label for="questionInput">ಪ್ರಶ್ನೆ</label><textarea id="questionInput" required></textarea>
+<label for="opt0">ಆಯ್ಕೆ A</label><input id="opt0" required>
+<label for="opt1">ಆಯ್ಕೆ B</label><input id="opt1" required>
+<label for="opt2">ಆಯ್ಕೆ C</label><input id="opt2" required>
+<label for="opt3">ಆಯ್ಕೆ D</label><input id="opt3" required>
+<label for="correctInput">ಸರಿಯಾದ ಉತ್ತರ</label><select id="correctInput"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<label for="explainInput">ವಿವರಣೆ</label><textarea id="explainInput"></textarea>
+<button class="primary" type="submit" style="margin-top:14px">ಪ್ರಶ್ನೆ ಉಳಿಸಿ</button>
+</form>
+<div id="adminStatus" class="status info hidden" role="status" aria-live="polite"></div>
+<hr>
+<h3>ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳ ಬ್ಯಾಕಪ್</h3>
+<p class="muted">JSON ಫೈಲ್ ಮೂಲಕ ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಬಹುದು. ಮೊದಲು ನಿರ್ವಾಹಕ ಲಾಗಿನ್ ಆಗಿದ್ದರೆ ಪ್ರಶ್ನೆಗಳು Supabase ಗೆ ನೇರವಾಗಿ ಸೇರುತ್ತವೆ. ಇಲ್ಲದಿದ್ದರೆ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಯುತ್ತವೆ.</p>
+<div class="row"><button class="secondary" id="exportBtn">ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್</button><button class="secondary" id="importBtn">ಪ್ರಶ್ನೆಗಳ JSON ಆಮದು</button></div>
+<input type="file" id="importFile" accept=".json,application/json" class="hidden" aria-label="JSON ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ">
+<button class="danger" id="resetBtn" style="margin-top:10px">ಆಟದ ಅಂಕಗಳನ್ನು ಮರುಹೊಂದಿಸಿ</button>
+</section>
+<footer>ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್ • ಆಫ್‌ಲೈನ್ ಆಟ • ಆವೃತ್ತಿ 1.0</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="cloud-config.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

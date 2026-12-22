@@ -1,0 +1,51 @@
+{
+  "name": "kannada-quiz-master",
+  "version": "1.1.0",
+  "description": "Kannada Quiz Master Windows Desktop Application",
+  "main": "main.js",
+  "author": "Kannada Quiz Master",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.kannadaquizmaster.app",
+    "productName": "Kannada Quiz Master",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "KannadaQuizMaster_Online_v4/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "manojtechkannada-hub",
+        "repo": "kannada-quiz-master"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

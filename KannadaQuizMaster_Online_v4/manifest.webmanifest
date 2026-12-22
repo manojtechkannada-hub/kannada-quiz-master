@@ -1,0 +1,11 @@
+{
+  "name": "ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್",
+  "short_name": "ಕನ್ನಡ ಕ್ವಿಜ್",
+  "lang": "kn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5fb",
+  "theme_color": "#14245a",
+  "description": "ಕನ್ನಡದಲ್ಲಿ ಜ್ಞಾನವನ್ನು ಪರೀಕ್ಷಿಸುವ ಕ್ವಿಜ್ ಗೇಮ್"
+}
